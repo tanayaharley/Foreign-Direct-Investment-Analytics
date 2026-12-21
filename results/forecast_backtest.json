@@ -1,0 +1,27 @@
+{
+  "naive": {
+    "mape": 0.3053011048620155,
+    "mae_usd_million": 7139.9775,
+    "mae_improvement_vs_naive": 0.0
+  },
+  "moving_average_3y": {
+    "mape": 0.3477091196332995,
+    "mae_usd_million": 8392.724444444444,
+    "mae_improvement_vs_naive": -0.17545530702925105
+  },
+  "linear_trend": {
+    "mape": 0.3297503645982938,
+    "mae_usd_million": 7216.531913454604,
+    "mae_improvement_vs_naive": -0.010721940433930488
+  },
+  "log_linear_trend": {
+    "mape": 0.6725927043055818,
+    "mae_usd_million": 17007.298135190813,
+    "mae_improvement_vs_naive": -1.3819820349841176
+  },
+  "ma_regression_blend": {
+    "mape": 0.32829566773004265,
+    "mae_usd_million": 7493.751023119243,
+    "mae_improvement_vs_naive": -0.04954826862118855
+  }
+}
