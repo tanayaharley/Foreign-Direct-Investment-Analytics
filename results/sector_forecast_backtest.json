@@ -1,0 +1,17 @@
+{
+  "test_years": [
+    2013,
+    2014,
+    2015,
+    2016
+  ],
+  "sectors": 63,
+  "naive": {
+    "total_abs_error_usd_million": 20610.7375,
+    "improvement_vs_naive": 0.0
+  },
+  "shrunk_to_3y_mean": {
+    "total_abs_error_usd_million": 19199.895833333332,
+    "improvement_vs_naive": 0.06845177988738482
+  }
+}

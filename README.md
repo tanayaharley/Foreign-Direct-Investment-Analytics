@@ -10,7 +10,7 @@ persistently passed over, and how predictable the totals are.
   ([query](sql/under_invested.sql), [table](results/under_invested_sectors.csv)): defence industries, coir,
   mathematical and drawing instruments, coal production, dye-stuffs, photographic film and paper, industrial
   instruments, glue and gelatin. Each sat below the median sector in at least 94% of years.
-- **Simple forecasts do not beat "same as last year".** One-step-ahead backtest on 12 years:
+- **For national totals, simple forecasts do not beat "same as last year".** One-step-ahead backtest on 12 years:
 
 | Method | MAPE | Mean error (US$ million) | vs. naive |
 |---|---|---|---|
@@ -18,6 +18,10 @@ persistently passed over, and how predictable the totals are.
 | Linear trend | 33.0% | 7,217 | 1% worse |
 | Moving average + trend | 32.8% | 7,494 | 5% worse |
 | 3-year moving average | 34.8% | 8,393 | 18% worse |
+
+- **By sector, blending last year with the 3-year average beats naive by 6.8%.** Sector inflows swing a lot, so
+  pulling toward the recent average helps. Each of 63 sectors is forecast one year ahead. The method was chosen on
+  2008-12 and then scored once on 2013-16 (`results/sector_forecast_backtest.json`).
 
 With only 17 annual points and swings as large as those around 2008, there is little for these models to learn.
 

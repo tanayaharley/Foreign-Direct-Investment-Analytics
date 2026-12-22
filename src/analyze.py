@@ -71,6 +71,29 @@ def backtest(totals: pd.Series, min_history: int = 5) -> dict:
     return out
 
 
+def sector_backtest(long: pd.DataFrame, test_years: int = 4) -> dict:
+    """Forecast each sector's next-year FDI from earlier years only.
+
+    Candidates were compared on 2008-12; the chosen one (half last year, half the 3-year
+    mean) is scored here once on the last four years.
+    """
+    wide = long.pivot_table(index="sector", columns="year", values="fdi_usd_million",
+                            aggfunc="sum").fillna(0)
+    years = list(wide.columns)
+    errors = {"naive": [], "shrunk_to_3y_mean": []}
+    for year in years[-test_years:]:
+        history = wide[[y for y in years if y < year]].to_numpy()
+        actual = wide[year].to_numpy()
+        last, mean3 = history[:, -1], history[:, -3:].mean(1)
+        errors["naive"].append(np.abs(last - actual).sum())
+        errors["shrunk_to_3y_mean"].append(np.abs(0.5 * last + 0.5 * mean3 - actual).sum())
+    naive_error = np.mean(errors["naive"])
+    return {"test_years": years[-test_years:], "sectors": len(wide),
+            **{name: {"total_abs_error_usd_million": float(np.mean(e)),
+                      "improvement_vs_naive": float(1 - np.mean(e) / naive_error)}
+               for name, e in errors.items()}}
+
+
 def dashboard(long, totals, gdp, under):
     top = long.groupby("sector")["fdi_usd_million"].sum().nlargest(10).sort_values()
     ratio = 1e6 * totals / gdp.set_index("year")["gdp_usd"]
@@ -103,6 +126,8 @@ def main():
     totals = long.groupby("year")["fdi_usd_million"].sum()
     scores = backtest(totals)
     (RESULTS / "forecast_backtest.json").write_text(json.dumps(scores, indent=2) + "\n")
+    (RESULTS / "sector_forecast_backtest.json").write_text(
+        json.dumps(sector_backtest(long), indent=2) + "\n")
     # Tidy extract to connect Tableau or Power BI to
     tidy = long.merge(gdp, on="year")
     tidy["fdi_to_gdp"] = 1e6 * tidy["fdi_usd_million"] / tidy["gdp_usd"]
